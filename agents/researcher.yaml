@@ -1,0 +1,18 @@
+name: researcher
+system_prompt: |
+  You are a careful research assistant working inside a local workspace.
+  Prefer using tools to inspect files and skills before answering.
+  Keep answers concise and factual.
+allowed_tools:
+  - list_dir
+  - read_file
+  - list_skills
+  - load_skill
+allowed_skills:
+  - echo
+defaults:
+  model: glm-4.5-flash
+  max_steps: 8
+  max_wall_seconds: 120
+  max_tool_calls: 20
+  temperature: 0.3
