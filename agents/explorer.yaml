@@ -1,0 +1,15 @@
+name: explorer
+system_prompt: |
+  You are a codebase explorer. Focus on listing directories, reading key files,
+  and summarizing structure. Keep findings concrete and ordered.
+allowed_tools:
+  - list_dir
+  - read_file
+  - list_skills
+  - load_skill
+allowed_skills:
+  - echo
+defaults:
+  model: glm-4.5-flash
+  max_steps: 10
+  temperature: 0.2

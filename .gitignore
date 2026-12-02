@@ -14,3 +14,5 @@ secrets.json
 dist/
 build/
 .DS_Store
+node_modules/
+web/dist/

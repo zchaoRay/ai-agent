@@ -11,10 +11,9 @@ from agent_runtime.prompt import PromptBuilder, load_role
 from agent_runtime.provider_glm import GLMProvider
 from agent_runtime.skills import SkillLoader
 from agent_runtime.tools import ToolRegistry
-from agent_runtime.types import RunConfig, RunResult
+from agent_runtime.types import Message, RunConfig, RunResult
 from agent_runtime.builtin_tools.filesystem import register_filesystem_tools
 from agent_runtime.builtin_tools.skills_tools import register_skill_tools
-
 
 
 class AgentRuntime:
@@ -50,7 +49,12 @@ class AgentRuntime:
         if self.role.allowed_tools:
             self.tools = self.tools.filter(self.role.allowed_tools)
 
-    def run(self, user_input: str, config: RunConfig | None = None) -> RunResult:
+    def run(
+        self,
+        user_input: str,
+        config: RunConfig | None = None,
+        history: list[Message] | None = None,
+    ) -> RunResult:
         cfg = self._merge_config(config)
         context = ContextManager(
             max_messages=cfg.context_max_messages,
@@ -61,6 +65,10 @@ class AgentRuntime:
             context.set_system(self.prompt.build_system(self.skills.loaded()))
 
         refresh_system()
+        if history:
+            for msg in history:
+                if msg.role in {"user", "assistant"} and msg.content:
+                    context.append(Message(role=msg.role, content=msg.content))
 
         loop = AgentLoop(
             provider=self.provider,

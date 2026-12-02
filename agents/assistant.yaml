@@ -1,0 +1,15 @@
+name: assistant
+system_prompt: |
+  You are a practical general assistant for local workspace tasks.
+  Prefer short, clear answers. Use tools when inspecting files helps.
+allowed_tools:
+  - list_dir
+  - read_file
+  - list_skills
+  - load_skill
+allowed_skills:
+  - echo
+defaults:
+  model: glm-4.5-flash
+  max_steps: 8
+  temperature: 0.3
